@@ -1,0 +1,334 @@
+:root {
+  --ink: #07152b;
+  --ink-soft: #295182;
+  --panel: rgba(255, 255, 255, 0.93);
+  --line: rgba(7, 21, 43, 0.12);
+  --shadow: 0 22px 0 rgba(5, 12, 31, 0.2), 0 34px 62px rgba(5, 12, 31, 0.26);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Varela Round", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 213, 61, 0.12), transparent 22%),
+    linear-gradient(180deg, #0f2041, #1464d2);
+}
+
+.page { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+
+.hero,.panel,.celebration-card {
+  border: 3px solid rgba(255,255,255,.16);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  border-radius: 34px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,.24), transparent 30%),
+    linear-gradient(135deg, #39a9ff 0%, #1464d2 36%, #7c3aed 64%, #ff5b52 100%);
+  margin-bottom: 20px;
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.back-link {
+  display:inline-flex;
+  margin-bottom: 8px;
+  color: #fff;
+  text-decoration:none;
+  background:rgba(7,21,43,.74);
+  padding:10px 16px;
+  border-radius:16px;
+  box-shadow:0 8px 0 rgba(5,12,31,.18);
+}
+
+.eyebrow { margin:0; color: rgba(255,255,255,.82); font-size: 13px; }
+h1,h2 { font-family: "Baloo 2", "Varela Round", sans-serif; }
+h1 { margin:6px 0 12px; font-size: clamp(38px,7vw,72px); line-height: .92; text-transform: uppercase; }
+.subhead { margin:0 auto; max-width: 760px; font-size: 21px; line-height: 1.5; color:#eef7ff; }
+
+.panel {
+  background: var(--panel);
+  border-radius: 28px;
+  padding: 20px;
+  clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.hidden { display:none !important; }
+
+.controls-grid,.game-layout,.top-strip,.choice-row,.size-grid { display:grid; gap:16px; }
+.controls-grid,.game-layout { grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); }
+.top-strip { grid-template-columns: minmax(0,1fr) minmax(260px,.8fr) auto; margin-bottom: 18px; align-items:stretch; }
+
+.picker-card,.board-panel,.pieces-panel,.selected-card,.status-card {
+  background: rgba(255,255,255,.96);
+  border:2px solid var(--line);
+  border-radius: 24px;
+  padding: 16px;
+}
+
+.picker-header { text-align:center; margin-bottom: 12px; }
+.picker-header h2,.pieces-panel h2 { margin:0; font-size: 30px; }
+.picker-header p { margin:4px 0 0; color: var(--ink-soft); }
+.choice-row { grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom:12px; }
+
+.pill-button,.play-button,.secondary-button,.size-card {
+  border:none;
+  cursor:pointer;
+  border-radius: 20px;
+  font:inherit;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.pill-button,.secondary-button {
+  min-height:60px;
+  background: linear-gradient(180deg,#ffffff,#eef7ff);
+  color:var(--ink);
+  font-weight:800;
+  box-shadow: inset 0 -6px 0 rgba(7,21,43,.08);
+}
+
+.pill-button.active,.size-card.active {
+  background: linear-gradient(135deg, #39a9ff, #1464d2 55%, #7c3aed);
+  color:#fff;
+  box-shadow: 0 10px 0 rgba(15,60,132,.34);
+}
+
+.photo-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(108px,1fr)); gap:12px; }
+
+.photo-card {
+  border:none;
+  background:linear-gradient(180deg,#ffffff,#eef7ff);
+  border-radius: 20px;
+  padding: 10px;
+  text-align:center;
+  cursor:pointer;
+  border:3px solid transparent;
+  box-shadow: inset 0 -6px 0 rgba(7,21,43,.08);
+}
+
+.photo-card img,.selected-card img {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  display:block;
+  border-radius:18px;
+  background:#fff;
+}
+
+.photo-card img {
+  width:96px;
+  margin:0 auto 8px;
+}
+
+.photo-card:hover img,.photo-card.selected img { transform: scale(1.05); }
+
+.photo-card.selected {
+  border-color: rgba(57,169,255,.72);
+  box-shadow: 0 10px 0 rgba(15,60,132,.24);
+}
+
+.size-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+.size-card {
+  min-height:90px;
+  font-size: 34px;
+  font-weight:800;
+  background:linear-gradient(180deg,#ffffff,#eef7ff);
+  color:var(--ink);
+  box-shadow: inset 0 -6px 0 rgba(7,21,43,.08);
+}
+
+.play-button {
+  min-height: 128px;
+  margin-top: 28px;
+  padding: 18px 18px 20px;
+  background: linear-gradient(180deg, #ffd53d, #ffb703);
+  color:#07152b;
+  font-weight:800;
+  font-size: 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-align:center;
+  box-shadow: 0 8px 0 #c68100;
+}
+
+.play-button-text { display:block; text-align:center; max-width:100%; line-height:1.1; }
+
+.start-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:78px;
+  min-width:78px;
+  height:78px;
+  border-radius:20px;
+  background:rgba(7,21,43,.86);
+  box-shadow:0 10px 0 rgba(5,12,31,.2);
+}
+
+.start-badge-play {
+  display:inline-grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:linear-gradient(180deg,#39a9ff,#1464d2);
+  font-size:26px;
+  line-height:1;
+  color:#fff;
+  transform:translateX(2px);
+}
+
+.selected-card,.status-card { display:grid; grid-template-columns: 88px 1fr; gap: 14px; align-items:center; min-height: 116px; }
+.selected-card img { width:88px; }
+.status-card { grid-template-columns: 1fr; text-align:center; }
+.status-card strong { font-size: 28px; }
+.status-card span { color: var(--ink-soft); font-size: 18px; }
+
+.board-panel {
+  overflow:auto;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top, rgba(57,169,255,.14), transparent 34%),
+    linear-gradient(180deg, #eef7ff, #dbeeff);
+}
+
+.puzzle-board { display:grid; gap: 10px; justify-content:center; align-items:center; justify-items:center; direction:ltr; width:max-content; margin-inline:auto; }
+
+.puzzle-slot {
+  position:relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 18px;
+  border: 3px dashed rgba(57,169,255,.36);
+  background: rgba(255,255,255,.7);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+.puzzle-slot.ready { animation: pulseSlot 1.8s ease-in-out infinite; }
+.puzzle-slot.correct { border-style: solid; border-color: rgba(255, 213, 61, .92); animation: slotCelebrate .55s ease-out; }
+
+.piece {
+  width: 110px;
+  height: 110px;
+  border:none;
+  border-radius:18px;
+  padding:0;
+  background:transparent;
+  cursor:grab;
+  box-shadow: 0 14px 22px rgba(7,21,43,.16);
+  overflow:hidden;
+}
+
+.piece.selected-piece {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 0 6px rgba(255, 213, 61, 0.48), 0 16px 28px rgba(7,21,43,.2);
+}
+
+.piece-crop { position:relative; width:100%; height:100%; overflow:hidden; border-radius:16px; }
+.piece-image { position:absolute; inset:0; background-repeat:no-repeat; border-radius:16px; }
+.piece:active { cursor:grabbing; }
+.piece.correct-piece { animation: pieceHappy .6s ease-out; }
+
+.pieces-panel { min-height: 400px; }
+.pieces-pool { display:grid; gap: 14px; align-content:start; justify-content:center; justify-items:center; direction:ltr; width:100%; }
+
+.celebration {
+  position:fixed;
+  inset:0;
+  background: rgba(5,12,31,.48);
+  display:grid;
+  place-items:center;
+  padding:18px;
+}
+
+.fireworks-layer { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.firework { position:absolute; width:18px; height:18px; border-radius:50%; animation: fireworkPop 2200ms ease-out forwards; }
+.firework::before,
+.firework::after { content:""; position:absolute; inset:-28px; border-radius:50%; border:3px dashed currentColor; opacity:.6; }
+.firework::after { inset:-48px; opacity:.35; }
+
+.celebration-card {
+  position:relative;
+  z-index:1;
+  width:min(92vw,720px);
+  padding:24px;
+  border-radius:28px;
+  text-align:center;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,.2), transparent 34%),
+    linear-gradient(135deg, #39a9ff, #1464d2 34%, #7c3aed 66%, #ff5b52);
+}
+
+.celebration-card img {
+  width:100%;
+  max-height:56vh;
+  object-fit:contain;
+  border-radius:22px;
+  margin:0 0 16px;
+  box-shadow:0 16px 28px rgba(7,21,43,.24);
+  background:#fff;
+}
+
+.celebration-card h2 { margin:0 0 10px; font-size: 42px; font-family:"Baloo 2","Varela Round",sans-serif; color:#fff; }
+.celebration-card p { margin:0 0 16px; font-size:24px; color:#eef7ff; }
+
+@keyframes pulseSlot { 0%,100% { transform: scale(.98); opacity: .8; } 50% { transform: scale(1); opacity:1; } }
+@keyframes slotCelebrate { 0% { transform: scale(.85); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes pieceHappy { 0% { transform: scale(.82) rotate(-6deg); } 60% { transform: scale(1.06) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes fireworkPop { 0% { transform:scale(.2); opacity:0; } 18% { transform:scale(1); opacity:1; } 62% { transform:scale(1.45); opacity:.95; } 100% { transform:scale(2.1); opacity:0; } }
+
+@media (max-width: 900px) {
+  .controls-grid,.game-layout,.top-strip { grid-template-columns: 1fr; }
+  .page { padding: 14px 12px 28px; }
+  .hero { border-radius: 28px; padding: 18px; }
+  h1 { font-size: clamp(34px, 10vw, 54px); }
+  .subhead { font-size: 18px; }
+  .panel, .picker-card, .board-panel, .pieces-panel, .selected-card, .status-card { border-radius: 22px; }
+  .choice-row, .size-grid { gap: 12px; }
+  .pill-button, .secondary-button, .size-card { min-height: 64px; }
+  .play-button { min-height: 118px; margin-top: 24px; font-size: 24px; gap: 10px; padding: 16px 14px 18px; }
+  .photo-grid { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+  .photo-card img { width: 84px; }
+  .top-strip { gap: 12px; }
+  .selected-card, .status-card { padding: 14px; min-height: auto; }
+  .board-panel { padding: 14px; }
+}
+
+@media (max-width: 620px) {
+  .page { padding: 10px 10px 22px; }
+  .hero { border-radius: 24px; padding: 16px 14px; }
+  .panel { border-radius: 22px; padding: 14px; }
+  .picker-header h2,.pieces-panel h2 { font-size: 24px; }
+  .picker-header p { font-size: 15px; }
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .photo-card { padding: 8px; border-radius: 18px; }
+  .photo-card img { width: min(100%, 72px); margin-bottom: 6px; }
+  .photo-card strong { display: block; font-size: 15px; line-height: 1.2; }
+  .size-card { min-height: 72px; font-size: 28px; }
+  .play-button { width: 100%; min-height: 108px; margin-top: 22px; font-size: 22px; gap: 8px; padding: 14px 12px 16px; }
+  .start-badge { width: 62px; min-width: 62px; height: 62px; }
+  .start-badge-play { width: 34px; height: 34px; font-size: 20px; }
+  .selected-card { grid-template-columns: 64px 1fr; gap: 10px; }
+  .selected-card img { width: 64px; }
+  .status-card strong { font-size: 24px; }
+  .status-card span { font-size: 16px; }
+  .board-panel { padding: 10px; }
+  .puzzle-slot,.piece { border-radius:16px; }
+  .piece-crop, .piece-image { border-radius: 14px; }
+  .pieces-panel { min-height: auto; }
+  .pieces-pool { gap: 10px; }
+  .celebration-card { width: min(94vw, 460px); padding: 18px; border-radius: 24px; }
+  .celebration-card h2 { font-size: 32px; }
+  .celebration-card p { font-size: 20px; }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>זיכרון Brawl Stars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/access-gate.css" />
+    <link rel="stylesheet" href="memory.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <a class="back-link" href="../../index.html">חזרה לזירה</a>
+        <p class="eyebrow">הזירה של דניאל</p>
+        <h1>זיכרון Brawl Stars</h1>
+        <p class="subhead">בוחרים רמה, בוחרים כמה קלפים, ומחפשים זוגות של בראולרים.</p>
+      </section>
+
+      <section class="panel setup-panel" id="setup-panel">
+        <div class="controls-grid">
+          <section class="picker-card">
+            <div class="picker-header">
+              <h2>מי משחק?</h2>
+              <p>אפשר לבד או יחד עם עוד שחקן.</p>
+            </div>
+            <div class="player-mode-grid">
+              <button class="player-mode-card active" type="button" data-player-mode="solo">שחקן אחד</button>
+              <button class="player-mode-card" type="button" data-player-mode="duo">שניים</button>
+            </div>
+          </section>
+
+          <section class="picker-card">
+            <div class="picker-header">
+              <h2>איזו רמה?</h2>
+              <p>קוביה אחת זה קל, שתיים זה קשה, ושלוש זה קשה מאוד.</p>
+            </div>
+            <div class="mode-grid">
+              <button class="mode-card active" type="button" data-mode="easy">
+                <span class="mode-icon">◼</span>
+                <strong>קל</strong>
+              </button>
+              <button class="mode-card" type="button" data-mode="hard">
+                <span class="mode-icon">◼ ◼</span>
+                <strong>קשה</strong>
+              </button>
+              <button class="mode-card" type="button" data-mode="expert">
+                <span class="mode-icon">◼ ◼ ◼</span>
+                <strong>קשה מאוד</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="picker-card">
+            <div class="picker-header">
+              <h2>כמה קלפים?</h2>
+              <p>בוחרים 4, 6, 10 או את כל קלפי הבראולרים.</p>
+            </div>
+            <div class="count-grid">
+              <button class="count-card active" type="button" data-count="4">4</button>
+              <button class="count-card" type="button" data-count="6">6</button>
+              <button class="count-card" type="button" data-count="10">10</button>
+              <button class="count-card count-card-wide" type="button" data-count="max">הכול</button>
+            </div>
+            <div class="message-box" id="setup-message">בחר רמה ואז נתחיל למצוא זוגות.</div>
+            <button class="play-button" id="start-memory" type="button">
+            <span class="play-button-text">בוא נתחיל</span>
+              <span class="start-badge" aria-hidden="true">
+                <span class="start-badge-play">▶</span>
+              </span>
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel game-panel hidden" id="game-panel">
+        <div class="top-strip">
+          <div class="status-card">
+            <p class="eyebrow">מה קורה עכשיו?</p>
+            <strong id="status-title">מוצאות זוגות</strong>
+            <span id="status-copy">לוחץ על שני קלפים.</span>
+          </div>
+          <button class="secondary-button" id="restart-memory" type="button">משחק חדש</button>
+        </div>
+        <div class="duo-scoreboard hidden" id="duo-scoreboard">
+          <article class="duo-player" id="duo-player-one">
+            <strong>שחקן 1</strong>
+            <span class="duo-count" id="duo-count-one">0</span>
+            <div class="duo-pairs" id="duo-pairs-one"></div>
+          </article>
+          <article class="duo-player" id="duo-player-two">
+            <strong>שחקן 2</strong>
+            <span class="duo-count" id="duo-count-two">0</span>
+            <div class="duo-pairs" id="duo-pairs-two"></div>
+          </article>
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+      </section>
+
+      <div class="celebration hidden" id="celebration">
+        <div class="celebration-card">
+          <h2>כל הזוגות נמצאו!</h2>
+          <p>מעולה. כל הזוגות נמצאו והלוח הושלם.</p>
+          <button class="play-button" id="celebration-button" type="button">
+            <span class="start-badge" aria-hidden="true">
+              <span class="start-badge-play">▶</span>
+            </span>
+            <span class="play-button-text">עוד משחק</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../assets/access-gate.js"></script>
+    <script src="../../assets/photos-data.js"></script>
+    <script src="memory.js"></script>
+  </body>
+</html>

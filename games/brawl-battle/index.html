@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brawl Battle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/access-gate.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <a class="back-link" href="../../index.html">חזרה לזירה</a>
+        <p class="hero-kicker">משחק קצר ומהיר</p>
+        <h1>Brawl Battle</h1>
+      </section>
+
+      <section class="panel setup-panel" id="setup-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="tiny-label">בחירה מהירה ויוצאים לדרך</p>
+            <h2>מי משחק?</h2>
+          </div>
+          <button class="secondary-button music-toggle" id="music-toggle" type="button">
+            <span class="button-icon" aria-hidden="true">♪</span>
+            <span class="button-label">מוזיקה כבויה</span>
+          </button>
+        </div>
+
+        <div class="mode-switch" id="mode-switch" aria-label="מצב משחק">
+          <button class="mode-button active" type="button" data-mode="duo">
+            <span class="mode-icon" aria-hidden="true">◯ ◯</span>
+            <span class="mode-text">ביחד</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="computer">
+            <span class="mode-icon" aria-hidden="true">◯ ☆</span>
+            <span class="mode-text">מול מחשב</span>
+          </button>
+        </div>
+
+        <div class="name-grid">
+          <label class="field">
+            <span>שם שחקן</span>
+            <input id="player-one-name" type="text" maxlength="20" placeholder="למשל דניאל" />
+          </label>
+          <label class="field">
+            <span id="player-two-label">שם שחקן</span>
+            <input id="player-two-name" type="text" maxlength="20" placeholder="למשל עומר" />
+          </label>
+        </div>
+
+        <div class="picker-grid">
+          <section class="picker-card">
+            <div class="picker-header">
+              <h3>שחקן 1</h3>
+              <p id="player-one-choice-copy">בוחר בראולר</p>
+            </div>
+            <div class="avatar-grid" id="avatar-grid-one"></div>
+          </section>
+
+          <section class="picker-card">
+            <div class="picker-header">
+              <h3 id="player-two-title">שחקן 2</h3>
+              <p id="player-two-choice-copy">בוחר בראולר</p>
+            </div>
+            <div class="avatar-grid" id="avatar-grid-two"></div>
+          </section>
+        </div>
+
+        <button class="primary-button action-button" id="start-game" type="button">
+          <span class="button-label">בוא נתחיל</span>
+          <span class="button-icon big-icon" aria-hidden="true">
+            <span class="start-badge-play">▶</span>
+          </span>
+        </button>
+      </section>
+
+      <section class="panel game-panel hidden" id="game-panel">
+        <div class="scoreboard-title">סיכום סיבובים</div>
+        <section class="scoreboard-panel" aria-label="סיכום סיבובים">
+          <article class="score-tile" id="score-tile-one">
+            <img id="scoreboard-avatar-one" alt="" />
+            <div>
+              <p class="tiny-label">סיבובים</p>
+              <strong id="scoreboard-name-one">שחקן 1</strong>
+            </div>
+            <div class="score-count" id="score-count-one">0</div>
+          </article>
+
+          <article class="score-tile" id="score-tile-two">
+            <img id="scoreboard-avatar-two" alt="" />
+            <div>
+              <p class="tiny-label">סיבובים</p>
+              <strong id="scoreboard-name-two">שחקן 2</strong>
+            </div>
+            <div class="score-count" id="score-count-two">0</div>
+          </article>
+        </section>
+
+        <div class="score-strip">
+          <article class="player-chip" id="player-chip-one">
+            <img id="score-avatar-one" alt="" />
+            <div>
+              <p class="chip-title">שחקן 1</p>
+              <strong id="score-name-one">נועה</strong>
+            </div>
+          </article>
+
+          <div class="status-bubble">
+            <p class="tiny-label">מי עכשיו</p>
+            <strong id="turn-label">נועה</strong>
+            <span id="turn-copy">לוחצים על ריבוע גדול</span>
+          </div>
+
+          <article class="player-chip" id="player-chip-two">
+            <img id="score-avatar-two" alt="" />
+            <div>
+              <p class="chip-title">שחקן 2</p>
+              <strong id="score-name-two">אמה</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="game-layout">
+          <section class="board-card">
+            <div class="board-frame" id="board" aria-label="לוח איקס עיגול"></div>
+          </section>
+
+          <aside class="side-card">
+            <div class="message-box" id="message-box">סיבוב חדש מתחיל עכשיו.</div>
+            <div class="controls">
+              <button class="primary-button action-button" id="play-again" type="button">
+                <span class="button-icon big-icon" aria-hidden="true">↻</span>
+                <span class="button-label">עוד סיבוב</span>
+              </button>
+              <button class="secondary-button action-button" id="new-match" type="button">
+                <span class="button-icon big-icon" aria-hidden="true">☺</span>
+                <span class="button-label">בחירה מחדש</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="celebration-layer" id="celebration-layer" aria-hidden="true">
+      <div class="glow-burst glow-left"></div>
+      <div class="glow-burst glow-right"></div>
+      <div class="fireworks-layer" id="fireworks-layer"></div>
+      <div class="confetti-layer" id="confetti-layer"></div>
+    </div>
+
+    <div class="winner-modal hidden" id="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+      <div class="winner-card">
+        <div class="winner-badge">סיום</div>
+        <img id="winner-avatar" alt="" />
+        <h2 id="winner-title">כל הכבוד!</h2>
+        <p id="winner-subtitle">סיבוב נעים הסתיים. אפשר לשחק שוב.</p>
+        <div class="winner-actions">
+          <button class="primary-button action-button" id="modal-replay" type="button">
+            <span class="button-icon big-icon" aria-hidden="true">↻</span>
+            <span class="button-label">עוד סיבוב</span>
+          </button>
+          <button class="secondary-button action-button" id="modal-close" type="button">
+            <span class="button-icon big-icon" aria-hidden="true">✦</span>
+            <span class="button-label">עוד חיוך</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/access-gate.js"></script>
+    <script src="../../assets/photos-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

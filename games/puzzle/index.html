@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>פאזל Brawl Stars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/access-gate.css" />
+    <link rel="stylesheet" href="puzzle.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <a class="back-link" href="../../index.html">חזרה לזירה</a>
+        <p class="eyebrow">הזירה של דניאל</p>
+        <h1>פאזל Brawl Stars</h1>
+        <p class="subhead">בוחרים בראולר או רנדומלי, בוחרים כמה חלקים, ומרכיבים פאזל כיפי.</p>
+      </section>
+
+      <section class="panel setup-panel" id="setup-panel">
+        <div class="controls-grid">
+          <section class="picker-card">
+            <div class="picker-header">
+              <h2>איך לבחור תמונה?</h2>
+              <p>אפשר לבחור בראולר ידנית או לתת למשחק לבחור.</p>
+            </div>
+            <div class="choice-row">
+              <button class="pill-button active" type="button" data-photo-mode="choose">אני בוחר</button>
+              <button class="pill-button" type="button" data-photo-mode="random">רנדומלי</button>
+            </div>
+            <div class="photo-grid" id="photo-grid"></div>
+          </section>
+
+          <section class="picker-card">
+            <div class="picker-header">
+              <h2>כמה חלקים?</h2>
+              <p>בוחרים את גודל הפאזל.</p>
+            </div>
+            <div class="size-grid">
+              <button class="size-card active" type="button" data-size="4">4</button>
+              <button class="size-card" type="button" data-size="9">9</button>
+              <button class="size-card" type="button" data-size="12">12</button>
+              <button class="size-card" type="button" data-size="24">24</button>
+            </div>
+            <button class="play-button" id="start-puzzle" type="button">
+              <span class="play-button-text">בוא נתחיל</span>
+              <span class="start-badge" aria-hidden="true">
+                <span class="start-badge-play">▶</span>
+              </span>
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel game-panel hidden" id="game-panel">
+        <div class="top-strip">
+          <article class="selected-card">
+            <img id="preview-image" alt="" />
+            <div>
+              <p class="eyebrow">התמונה שלנו</p>
+              <strong id="selected-title">Shelly</strong>
+            </div>
+          </article>
+          <div class="status-card">
+            <p class="eyebrow">מה קורה עכשיו?</p>
+            <strong id="status-title">מחברות חלקים</strong>
+            <span id="status-copy">גוררות כל חלק למקום שלו.</span>
+          </div>
+          <button class="secondary-button" id="restart-puzzle" type="button">פאזל חדש</button>
+        </div>
+
+        <div class="game-layout">
+          <section class="board-panel">
+            <div class="puzzle-board" id="puzzle-board"></div>
+          </section>
+
+          <aside class="pieces-panel">
+            <h2>החלקים</h2>
+            <div class="pieces-pool" id="pieces-pool"></div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="celebration hidden" id="celebration">
+        <div class="fireworks-layer" id="fireworks-layer"></div>
+        <div class="celebration-card">
+          <img id="celebration-image" alt="" />
+          <h2>הפאזל הושלם!</h2>
+          <p>כל החלקים במקום. הפוסטר מוכן.</p>
+          <button class="play-button" id="celebration-button" type="button">עוד פאזל</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../assets/access-gate.js"></script>
+    <script src="../../assets/photos-data.js"></script>
+    <script src="puzzle.js"></script>
+  </body>
+</html>

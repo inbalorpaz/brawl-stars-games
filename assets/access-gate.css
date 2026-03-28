@@ -1,0 +1,131 @@
+.access-gate-open {
+  overflow: hidden;
+}
+
+.access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top, rgba(255, 213, 61, 0.18), transparent 26%),
+    linear-gradient(180deg, rgba(15, 32, 65, 0.94), rgba(20, 100, 210, 0.94));
+  backdrop-filter: blur(10px);
+}
+
+.access-gate.hidden {
+  display: none !important;
+}
+
+.access-gate-card {
+  width: min(92vw, 470px);
+  padding: 28px 24px;
+  border-radius: 30px;
+  text-align: center;
+  color: #07152b;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.34), transparent 30%),
+    linear-gradient(135deg, #ffd53d 0%, #ff9f1c 34%, #ff5b52 62%, #39a9ff 100%);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 0 rgba(5, 12, 31, 0.22), 0 36px 64px rgba(5, 12, 31, 0.32);
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.access-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 12px;
+  border-radius: 24px;
+  background: rgba(7, 21, 43, 0.86);
+  color: #ffd53d;
+  font-size: 42px;
+  box-shadow: 0 10px 0 rgba(5, 12, 31, 0.2);
+}
+
+.access-gate-title {
+  margin: 0 0 10px;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 0.96;
+  font-family: "Baloo 2", "Varela Round", sans-serif;
+  text-transform: uppercase;
+}
+
+.access-gate-copy {
+  margin: 0 0 18px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(7, 21, 43, 0.82);
+}
+
+.access-gate-form {
+  display: grid;
+  gap: 12px;
+}
+
+.access-gate-input {
+  min-height: 64px;
+  padding: 14px 18px;
+  border: 3px solid rgba(7, 21, 43, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #07152b;
+  font: inherit;
+  font-size: 24px;
+  text-align: center;
+}
+
+.access-gate-input:focus {
+  outline: 4px solid rgba(57, 169, 255, 0.36);
+}
+
+.access-gate-button {
+  min-height: 70px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffd53d, #ffb703);
+  color: #07152b;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #c68100;
+}
+
+.access-gate-error {
+  min-height: 28px;
+  margin: 0;
+  color: #5a1010;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+@media (max-width: 620px) {
+  .access-gate-card {
+    padding: 24px 18px;
+  }
+
+  .access-gate-badge {
+    width: 76px;
+    height: 76px;
+    font-size: 36px;
+  }
+
+  .access-gate-copy {
+    font-size: 18px;
+  }
+
+  .access-gate-input {
+    min-height: 56px;
+    font-size: 21px;
+  }
+
+  .access-gate-button {
+    min-height: 60px;
+    font-size: 22px;
+  }
+}
